@@ -57,6 +57,10 @@ const routes = [
         path: "/microspective",
         element: <MicroSpective />,
       },
+      {
+        path: "*",
+        loader: async () => redirect("/"),
+      },
     ],
   },
 ];
