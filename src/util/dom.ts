@@ -23,7 +23,7 @@ export const getTheme = (styles = getStyles()): Theme =>
       .filter((style) => style.startsWith("--"))
       .map((variable) => {
         let value = styles.getPropertyValue(variable);
-        value = formatHex(value) ?? value;
+        if (value.startsWith("ok")) value = formatHex(value) ?? value;
         return [variable, value];
       }),
   );

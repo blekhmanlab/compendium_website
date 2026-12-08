@@ -7,7 +7,7 @@ export default function Header() {
       <div className="flex flex-wrap items-center justify-center gap-8">
         <Title className="text-xl" />
 
-        <h2 className="font-medium">Projectionist</h2>
+        <h2 className="font-medium">MicroSpective</h2>
       </div>
 
       <p>Compare your data to ours and discover meaningful insights.</p>

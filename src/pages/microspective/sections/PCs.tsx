@@ -1,5 +1,5 @@
 import type { Remote } from "comlink";
-import type * as ProjectionistAPI from "@/pages/projectionist/project";
+import type * as MicroSpectiveAPI from "@/pages/microspective/project";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { groupBy, isEmpty, pick, uniq, upperFirst } from "lodash";
 import { HelpCircleIcon } from "lucide-react";
@@ -8,17 +8,17 @@ import Select from "@/components/Select";
 import SelectMulti from "@/components/SelectMulti";
 import Tooltip from "@/components/Tooltip";
 import { useData as useHomeData } from "@/pages/home/state";
-import ProjectionistWorker from "@/pages/projectionist/project?worker";
-import PCChart from "@/pages/projectionist/sections/PCChart";
+import MicroSpectiveWorker from "@/pages/microspective/project?worker";
+import PCChart from "@/pages/microspective/sections/PCChart";
 import {
   SelectOrdination,
   SelectPCs,
-} from "@/pages/projectionist/sections/Selections";
+} from "@/pages/microspective/sections/Selections";
 import {
   loadSamplePCs,
   loadTaxonPCs,
-  useData as useProjectionistData,
-} from "@/pages/projectionist/state";
+  useData as useMicroSpectiveData,
+} from "@/pages/microspective/state";
 import { useLegend } from "@/util/legend";
 import { useWorker } from "@/util/worker";
 
@@ -26,16 +26,16 @@ import { useWorker } from "@/util/worker";
 export default function PCs() {
   /** get state */
   const compendium = useHomeData((state) => state.compendium);
-  const userReads = useProjectionistData((state) => state.userReads);
-  const userTaxa = useProjectionistData((state) => state.userTaxa);
-  const userMeta = useProjectionistData((state) => state.userMeta);
-  const userProjected = useProjectionistData((state) => state.userProjected);
-  const samples = useProjectionistData((state) => state.samples);
-  const taxonPCs = useProjectionistData((state) => state.taxonPCs);
-  const samplePCs = useProjectionistData((state) => state.samplePCs);
-  const PCX = useProjectionistData((state) => state.PCX);
-  const PCY = useProjectionistData((state) => state.PCY);
-  const ordination = useProjectionistData((state) => state.ordination);
+  const userReads = useMicroSpectiveData((state) => state.userReads);
+  const userTaxa = useMicroSpectiveData((state) => state.userTaxa);
+  const userMeta = useMicroSpectiveData((state) => state.userMeta);
+  const userProjected = useMicroSpectiveData((state) => state.userProjected);
+  const samples = useMicroSpectiveData((state) => state.samples);
+  const taxonPCs = useMicroSpectiveData((state) => state.taxonPCs);
+  const samplePCs = useMicroSpectiveData((state) => state.samplePCs);
+  const PCX = useMicroSpectiveData((state) => state.PCX);
+  const PCY = useMicroSpectiveData((state) => state.PCY);
+  const ordination = useMicroSpectiveData((state) => state.ordination);
 
   /** load sample and taxon pc data based on selected ordination */
   useEffect(() => {
@@ -91,11 +91,11 @@ export default function PCs() {
 
   /** project user input data */
   const [, projectStatus, projectMessage] = useWorker(
-    ProjectionistWorker,
+    MicroSpectiveWorker,
     useCallback(
-      async (worker: Remote<typeof ProjectionistAPI>) => {
+      async (worker: Remote<typeof MicroSpectiveAPI>) => {
         if (!userReads || !userTaxa || !taxonPCs) return;
-        useProjectionistData.setState({
+        useMicroSpectiveData.setState({
           userProjected: await worker.projectUserData(
             userReads,
             userTaxa,

@@ -1,4 +1,4 @@
-import type { TaxonPCs } from "@/pages/projectionist/data/taxon-pcs";
+import type { TaxonPCs } from "@/pages/microspective/data/taxon-pcs";
 import { expose } from "comlink";
 import { groupBy, random, range, sum, uniq } from "lodash";
 

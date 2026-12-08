@@ -3,13 +3,13 @@ import { upperFirst } from "lodash";
 import { HelpCircleIcon } from "lucide-react";
 import Select from "@/components/Select";
 import Tooltip from "@/components/Tooltip";
-import { ordinations, PCs } from "@/pages/projectionist/project";
+import { ordinations, PCs } from "@/pages/microspective/project";
 import {
   setOrdination,
   setPCX,
   setPCY,
   useData,
-} from "@/pages/projectionist/state";
+} from "@/pages/microspective/state";
 
 /** pc selectors */
 export function SelectPCs() {

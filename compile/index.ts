@@ -521,12 +521,12 @@ const maxPC = 8;
 
 type PC = `PC${number}`;
 
-/** process projectionist data */
-const processProjectionistData = async (
+/** process microspective data */
+const processMicroSpectiveData = async (
   inputPath: string,
   outputPath: string,
 ) => {
-  console.info("PROCESSING PROJECTIONIST DATA");
+  console.info("PROCESSING MICROSPECTIVE DATA");
 
   /** collect sample pcs */
   const samplePCs: Record<
@@ -700,8 +700,8 @@ if (process.env.DOWNLOAD !== "false") {
     "downloaded/human-microbiome-compendium",
   );
   await downloadFiles(
-    site["human-microbiome-compendium"].projectionistRecord,
-    "downloaded/projectionist",
+    site["human-microbiome-compendium"].microspectiveRecord,
+    "downloaded/microspective",
   );
   await downloadFiles(
     site["meta-g-compendium"].record,
@@ -719,7 +719,7 @@ await processMainData(
   "downloaded/meta-g-compendium",
   "../src/pages/home/data/meta-g-compendium",
 );
-await processProjectionistData(
-  "downloaded/projectionist",
-  "../src/pages/projectionist/data/human-microbiome-compendium",
+await processMicroSpectiveData(
+  "downloaded/microspective",
+  "../src/pages/microspective/data/human-microbiome-compendium",
 );

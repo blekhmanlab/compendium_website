@@ -1,24 +1,24 @@
 import type * as SamplesAPI from "@/pages/home/data/samples";
 import type { Samples } from "@/pages/home/data/samples";
-import type * as SamplePCsAPI from "@/pages/projectionist/data/sample-pcs";
-import type { SamplePCs } from "@/pages/projectionist/data/sample-pcs";
-import type { Scree } from "@/pages/projectionist/data/scree";
-import type * as TaxonPCsAPI from "@/pages/projectionist/data/taxon-pcs";
-import type { TaxonPCs } from "@/pages/projectionist/data/taxon-pcs";
+import type * as SamplePCsAPI from "@/pages/microspective/data/sample-pcs";
+import type { SamplePCs } from "@/pages/microspective/data/sample-pcs";
+import type { Scree } from "@/pages/microspective/data/scree";
+import type * as TaxonPCsAPI from "@/pages/microspective/data/taxon-pcs";
+import type { TaxonPCs } from "@/pages/microspective/data/taxon-pcs";
 import type {
   PC,
   UserMeta,
   UserProjected,
   UserReads,
   UserTaxa,
-} from "@/pages/projectionist/project";
+} from "@/pages/microspective/project";
 import type { Compendium } from "@/site";
 import { wrap } from "comlink";
 import { create } from "zustand";
 import SamplesWorker from "@/pages/home/data/samples?worker";
-import SamplePCsWorker from "@/pages/projectionist/data/sample-pcs?worker";
-import { getScree } from "@/pages/projectionist/data/scree";
-import TaxonPCsWorker from "@/pages/projectionist/data/taxon-pcs?worker";
+import SamplePCsWorker from "@/pages/microspective/data/sample-pcs?worker";
+import { getScree } from "@/pages/microspective/data/scree";
+import TaxonPCsWorker from "@/pages/microspective/data/taxon-pcs?worker";
 
 export type Data = {
   userReads?: UserReads;
@@ -34,7 +34,7 @@ export type Data = {
   ordination?: string;
 };
 
-/** projectionist page state store */
+/** microspective page state store */
 export const useData = create<Data>(() => ({}));
 
 /** loaded samples cache flag */

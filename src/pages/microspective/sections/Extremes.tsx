@@ -8,8 +8,8 @@ import {
 import {
   SelectOrdination,
   SelectPCs,
-} from "@/pages/projectionist/sections/Selections";
-import { useData } from "@/pages/projectionist/state";
+} from "@/pages/microspective/sections/Selections";
+import { useData } from "@/pages/microspective/state";
 
 /** top-n extreme taxa */
 const count = 3;

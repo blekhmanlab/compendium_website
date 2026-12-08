@@ -10,7 +10,7 @@ import {
 import { RouterProvider } from "react-router/dom";
 import Home from "@/pages/home/Home";
 import { setSelectedCompendium } from "@/pages/home/state";
-import Projectionist from "@/pages/projectionist/Projectionist";
+import MicroSpective from "@/pages/microspective/MicroSpective";
 import meta from "@/site";
 import { updateStyles } from "@/util/hooks";
 
@@ -54,8 +54,8 @@ const routes = [
         },
       },
       {
-        path: "/projectionist",
-        element: <Projectionist />,
+        path: "/microspective",
+        element: <MicroSpective />,
       },
     ],
   },

@@ -1,6 +1,6 @@
 import type { Remote } from "comlink";
 import type { Handle as UploadHandle } from "@/components/UploadButton";
-import type * as ProjectionistAPI from "@/pages/projectionist/project";
+import type * as MicroSpectiveAPI from "@/pages/microspective/project";
 import { useCallback, useRef, useState } from "react";
 import clsx from "clsx";
 import { isEmpty, size, truncate } from "lodash";
@@ -9,8 +9,8 @@ import Alert from "@/components/Alert";
 import Button from "@/components/Button";
 import Tooltip from "@/components/Tooltip";
 import UploadButton from "@/components/UploadButton";
-import ProjectionistWorker from "@/pages/projectionist/project?worker";
-import { useData } from "@/pages/projectionist/state";
+import MicroSpectiveWorker from "@/pages/microspective/project?worker";
+import { useData } from "@/pages/microspective/state";
 import { formatNumber } from "@/util/string";
 import { useWorker } from "@/util/worker";
 import exampleMeta from "../data/example/meta.tsv?url";
@@ -29,9 +29,9 @@ export default function Upload() {
 
   /** parse user data */
   const [, readsStatus] = useWorker(
-    ProjectionistWorker,
+    MicroSpectiveWorker,
     useCallback(
-      async (worker: Remote<typeof ProjectionistAPI>) => {
+      async (worker: Remote<typeof MicroSpectiveAPI>) => {
         useData.setState({
           userReads: userRawReads.trim()
             ? await worker.parseUserReads(userRawReads)
@@ -42,9 +42,9 @@ export default function Upload() {
     ),
   );
   const [, taxaStatus] = useWorker(
-    ProjectionistWorker,
+    MicroSpectiveWorker,
     useCallback(
-      async (worker: Remote<typeof ProjectionistAPI>) => {
+      async (worker: Remote<typeof MicroSpectiveAPI>) => {
         useData.setState({
           userTaxa: userRawTaxa.trim()
             ? await worker.parseUserTaxa(userRawTaxa)
@@ -55,9 +55,9 @@ export default function Upload() {
     ),
   );
   const [, metaStatus] = useWorker(
-    ProjectionistWorker,
+    MicroSpectiveWorker,
     useCallback(
-      async (worker: Remote<typeof ProjectionistAPI>) => {
+      async (worker: Remote<typeof MicroSpectiveAPI>) => {
         useData.setState({
           userMeta: userRawMeta.trim()
             ? await worker.parseUserMeta(userRawMeta)

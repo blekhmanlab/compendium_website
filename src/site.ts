@@ -15,7 +15,7 @@ const site = {
     rPackage: "https://blekhmanlab.github.io/MicroBioMap/",
     data: "https://doi.org/10.5281/zenodo.8186993",
     record: "https://zenodo.org/api/records/8186993",
-    projectionistRecord: "https://zenodo.org/api/records/19631960",
+    microspectiveRecord: "https://zenodo.org/api/records/19631960",
     labs: [
       { text: "Blekhman Lab", url: "http://blekhmanlab.org/" },
       { text: "Greene Lab", url: "http://greenelab.com/" },

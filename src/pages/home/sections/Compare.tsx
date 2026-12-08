@@ -6,11 +6,11 @@ export default function Compare() {
       <h2>Compare</h2>
 
       <p>
-        Compare your data to ours with the <i>Projectionist</i> tool.
+        Compare your data to ours with the <i>MicroSpective</i> tool.
       </p>
 
-      <Button design="accent" to="/projectionist">
-        Projectionist
+      <Button design="accent" to="/microspective">
+        MicroSpective
       </Button>
     </section>
   );

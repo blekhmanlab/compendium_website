@@ -1,4 +1,4 @@
-import type { PC } from "@/pages/projectionist/project";
+import type { PC } from "@/pages/microspective/project";
 import type { Compendium } from "@/site";
 import { expose } from "comlink";
 import { mapKeys } from "lodash";

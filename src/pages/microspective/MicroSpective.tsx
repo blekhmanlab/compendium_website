@@ -9,7 +9,7 @@ import Scree from "./sections/Scree";
 import Upload from "./sections/Upload";
 import { loadSamples, loadScree } from "./state";
 
-export default function Projectionist() {
+export default function MicroSpective() {
   /** which compendium is selected */
   const compendium = useData((state) => state.compendium);
 
@@ -24,7 +24,7 @@ export default function Projectionist() {
   return (
     <>
       <Meta
-        title="Projectionist"
+        title="MicroSpective"
         description="Compare your data with data from the compendium"
       />
 

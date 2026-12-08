@@ -1,6 +1,6 @@
-import ScreeChart from "@/pages/projectionist/sections/ScreeChart";
-import { SelectOrdination } from "@/pages/projectionist/sections/Selections";
-import { useData } from "@/pages/projectionist/state";
+import ScreeChart from "@/pages/microspective/sections/ScreeChart";
+import { SelectOrdination } from "@/pages/microspective/sections/Selections";
+import { useData } from "@/pages/microspective/state";
 
 /** scree plot section */
 export default function Scree() {
