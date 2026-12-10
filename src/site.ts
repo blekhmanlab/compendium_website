@@ -10,7 +10,7 @@ const site = {
     title: "Human Microbiome Compendium",
     description:
       "An ongoing project to build a dataset of the human microbiome at an unprecedented scale.",
-    url: "https://microbiomap.org",
+    url: "https://micro-bio-map.org",
     paper: "https://doi.org/10.1016/j.cell.2024.12.017",
     rPackage: "https://blekhmanlab.github.io/MicroBioMap/",
     data: "https://doi.org/10.5281/zenodo.8186993",
@@ -49,7 +49,7 @@ const site = {
     title: "Meta G Compendium",
     description:
       "An ongoing initiative bringing together human gut metagenomes from around the world into the largest atlas of its kind to date.",
-    url: "https://microbiomap.org",
+    url: "https://micro-bio-map.org",
     paper: "https://fake-link.com",
     rPackage: "https://fake-link.com",
     data: "https://doi.org/12345",

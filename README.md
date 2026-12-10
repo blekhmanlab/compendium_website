@@ -1,6 +1,6 @@
 # Human Microbiome Compendium website
 
-[**⭐️ View The Website ⭐️**](https://microbiomap.org/)
+[**⭐️ View The Website ⭐️**](https://micro-bio-map.org/)
 
 This project was scaffolded using Vite with the following options:
 
