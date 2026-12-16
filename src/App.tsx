@@ -39,14 +39,8 @@ const routes = [
         element: <Home />,
         loader: async () => {
           /** handle 404 redirect (see 404.html) */
-
-          /** load redirect details */
           const redirectPath = window.sessionStorage.redirectPath || "";
-
-          /** remove right after consuming */
           window.sessionStorage.removeItem("redirectPath");
-
-          /** redirect */
           if (redirectPath) {
             console.debug("Redirecting to:", redirectPath);
             return redirect(redirectPath);
